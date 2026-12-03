@@ -17,12 +17,19 @@ export default function About() {
                 transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             >
                 <h1 style={{ fontSize: 'clamp(40px, 6vw, 72px)', marginBottom: '1.5rem' }}>
-                    Software engineer building intelligent, secure, and scalable systems.
+                    Backend software engineer at DriverAI.
                 </h1>
                 <p style={{ fontSize: '19px', color: 'var(--text-secondary)', marginBottom: '4rem', maxWidth: '680px', lineHeight: '1.55' }}>
-                    MS Computer Science @ Arizona State University graduating May 2026, with hands-on experience across distributed systems, mobile development, and AI infrastructure. I have built and shipped production systems at scale, from real-time streaming pipelines processing millions of records to multi-model AI platforms querying 14 LLMs in parallel. My work spans backend engineering, mobile applications, and machine learning, with a focus on building systems that are performant, scalable, and solve real problems. Currently seeking full-time Software Engineer roles starting June 2026.
+                    I build distributed systems and focus on how they perform and recover from failures. At DriverAI, I work on backend services. Previously, I built security investigation tools at Sefcom Labs and data pipelines at ZS Associates. I earned my MS in Computer Science at Arizona State University in May 2026.
                 </p>
             </motion.div>
+
+            <h2>Achievements</h2>
+            <ul>
+                <li>Placed third at Sandia National Laboratories’ TracerFire13 hackathon in January 2026.</li>
+                <li>Received the ZS Associates Dashing Debut Award in April 2024.</li>
+                <li>Resolved model routing failures in LiteLLM.</li>
+            </ul>
 
             <h2 style={{ fontSize: 'clamp(28px, 4vw, 48px)', marginTop: '3rem', marginBottom: '2rem', color: 'var(--text-primary)' }}>
                 Open Source Contributions

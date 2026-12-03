@@ -5,6 +5,13 @@ import profilePic from '../assets/profile.jpg';
 import Card from '../components/Card';
 import './Home.css';
 
+const skillGroups = [
+    ['Programming Languages', ['Python', 'Java', 'Go', 'TypeScript', 'C++']],
+    ['Frameworks and AI', ['Django', 'Flask', 'FastAPI', 'PyTorch', 'TensorFlow', 'Hugging Face', 'scikit-learn', 'LangChain', 'RAG', 'LangGraph']],
+    ['Cloud and Databases', ['AWS', 'GCP', 'Snowflake', 'MySQL', 'PostgreSQL', 'MongoDB', 'Neo4j', 'Pinecone', 'Vector Databases']],
+    ['Developer Tools and Infrastructure', ['Git', 'Docker', 'Kubernetes', 'Android Studio', 'Kafka']]
+];
+
 // Apple-style scroll section component
 const ScrollSection = ({ children, className }) => {
     const ref = useRef(null);
@@ -33,7 +40,7 @@ export default function Home() {
     const [expandedCategory, setExpandedCategory] = useState(null);
 
     const projectsData = [
-        'Promptly', 'Attrition Prediction', 'Blockchain Financial Security',
+        'ForgeAI', 'Stream', 'Promptly', 'Attrition Prediction', 'Blockchain Financial Security',
         'AI Tic-Tac-Toe', 'Context Monitoring App', 'Vision Transformers',
         'StockVision', 'Tweet Classification', 'Sokoban Solver',
         'Holiday Destination', 'Library Management'
@@ -55,6 +62,7 @@ export default function Home() {
             { name: 'STREAM: Real-Time Analytics', slug: 'stream-scalable-real-time-event-and-analytics-machine' },
         ],
         'ai': [
+            { name: 'ForgeAI', slug: 'forgeai' },
             { name: 'Promptly (Multi-Model AI)', slug: 'promptly' },
             { name: 'Attrition Prediction', slug: 'attrition-prediction-using-machine-learning' },
             { name: 'Vision Transformers Research', slug: 'optimizers-in-deep-models' },
@@ -91,7 +99,7 @@ export default function Home() {
                                 animate={{ y: 0, opacity: 1 }}
                                 transition={{ delay: 0.3, duration: 0.6 }}
                             >
-                                Software Developer
+                                Software Engineer
                             </motion.p>
                             <motion.p
                                 className="hero-description"
@@ -99,7 +107,7 @@ export default function Home() {
                                 animate={{ y: 0, opacity: 1 }}
                                 transition={{ delay: 0.4, duration: 0.6 }}
                             >
-                                Graduate student at Arizona State University with experience in building production-level mobile applications for Android and cross-platform environments, full-stack web applications, designing data pipelines and ETL solutions, and developing AI-powered systems with LLMs and machine learning. Passionate about building scalable solutions to complex problems through clean code and thoughtful architecture.
+                                I build backend services and distributed systems. At DriverAI, I work on the cloud backend to make APIs faster and services more reliable.
                             </motion.p>
                             <motion.a
                                 href="https://www.linkedin.com/in/siddharthachivukula/"
@@ -362,10 +370,10 @@ export default function Home() {
                                             transition={{ duration: 0.2 }}
                                         >
                                             <h3>Data Engineering</h3>
-                                            <p>Designed and optimized ETL pipelines, data warehouses, and cloud-based data solutions at ZS Associates. Worked extensively with Snowflake for data warehousing, Informatica for data integration, and SQL for complex data transformations. Experience in building scalable data architectures for large-scale analytics and business intelligence.</p>
+                                            <p>Built distributed Python pipelines at ZS Associates that processed 70+ pharmaceutical datasets and loaded over 10 million records into Snowflake each day.</p>
                                             <div className="tech-tags">
                                                 <span>Snowflake</span>
-                                                <span>Informatica</span>
+                                                <span>AWS ECS</span>
                                                 <span>SQL</span>
                                             </div>
                                         </motion.div>
@@ -499,41 +507,18 @@ export default function Home() {
                 </div>
             </ScrollSection>
 
-            {/* How I Work Section */}
             <ScrollSection className="how-i-work-section">
                 <div className="container">
-                    <motion.h2
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        className="section-title"
-                    >
-                        How I Work
-                    </motion.h2>
-                    <motion.p
-                        initial={{ opacity: 0 }}
-                        whileInView={{ opacity: 1 }}
-                        viewport={{ once: true }}
-                        className="section-subtitle"
-                    >
-                        Collaboration, ownership, and delivering quality solutions
-                    </motion.p>
-                    <div className="work-approach-grid">
-                        <Card delay={0.1}>
-                            <div className="approach-icon">💬</div>
-                            <h3>Clear Communication</h3>
-                            <p>Collaborated with stakeholders and cross-functional teams at ZS Associates to define clear deliverables. Maintained comprehensive documentation of business and technical requirements, ensuring alignment across teams.</p>
-                        </Card>
-                        <Card delay={0.2}>
-                            <div className="approach-icon">🎯</div>
-                            <h3>End-to-End Ownership</h3>
-                            <p>Consistently took full ownership of tasks from conception to delivery. Worked closely with testing teams to deliver high-quality solutions with minimal bugs, ensuring robust and reliable software.</p>
-                        </Card>
-                        <Card delay={0.3}>
-                            <div className="approach-icon">🚀</div>
-                            <h3>Process & Quality</h3>
-                            <p>Created onboarding guides for new developers and maintained CI/CD pipelines at Get SuperStars Inc. Established code review standards and best practices to maintain code quality and team efficiency.</p>
-                        </Card>
+                    <h2 className="section-title">Technical Skills</h2>
+                    <div className="expertise-grid">
+                        {skillGroups.map(([category, skills]) => (
+                            <Card key={category}>
+                                <h3>{category}</h3>
+                                <div className="tech-tags">
+                                    {skills.map(skill => <span key={skill}>{skill}</span>)}
+                                </div>
+                            </Card>
+                        ))}
                     </div>
                 </div>
             </ScrollSection>
@@ -600,16 +585,14 @@ export default function Home() {
                         <div className="experience-highlight">
                             <div className="exp-header">
                                 <div>
-                                    <h3>SCAI Grader</h3>
-                                    <p className="exp-company">Arizona State University</p>
+                                    <h3>Software Engineer</h3>
+                                    <p className="exp-company">DriverAI</p>
                                 </div>
                                 <span className="exp-badge">Current</span>
                             </div>
-                            <p className="exp-period">Aug 2025 – Present | Tempe, Arizona</p>
+                            <p className="exp-period">Nov 2026 – Present | Remote, US</p>
                             <p className="exp-description">
-                                Assisting Prof. Jaejong Baek in grading and managing coursework.<br/>
-                                <strong>Fall 2025:</strong> CSE 469 (Computer and Network Forensics) and CSE 543 (Information Assurance and Security)<br/>
-                                <strong>Spring 2026:</strong> CSE 535 (Mobile Computing), CSE 543 (Information Assurance and Security), and CSE 469 (Computer and Network Forensics)
+                                Modernizing cloud-native services to improve API performance and make distributed applications easier to operate and maintain.
                             </p>
                             <Link
                                 to="/experience"
@@ -727,7 +710,7 @@ export default function Home() {
                                 <div style={{ textAlign: 'center' }}>
                                     <h3 style={{ fontSize: '24px', marginBottom: '0.5rem' }}>Work Experience</h3>
                                     <p style={{ color: 'var(--text-secondary)', marginBottom: '1rem' }}>
-                                        Professional journey, opensource contributions, and achievements
+                                        Roles, projects, and engineering achievements
                                     </p>
                                     <div style={{ color: 'var(--accent-ocean)', fontSize: '14px', fontWeight: '600' }}>
                                         View Details

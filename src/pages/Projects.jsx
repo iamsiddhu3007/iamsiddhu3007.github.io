@@ -12,6 +12,13 @@ const createSlug = (name) => {
 
 const projects = [
     {
+        name: "ForgeAI",
+        tech: "Python, FastAPI, LangGraph, MCP, PostgreSQL/pgvector, RabbitMQ, Redis, Docker, Kubernetes",
+        period: "December 2025 – April 2026",
+        desc: "Built an AI coding assistant that coordinates nine agents to resolve GitHub issues, generate code, run tests, and review changes. Its execution workflow combines hybrid code retrieval with up to four fix-and-test iterations and can resume interrupted tasks.",
+        skills: ["Python", "FastAPI", "LangGraph", "MCP", "pgvector"]
+    },
+    {
         name: "Promptly",
         tech: "React, Next.js, TypeScript, Prisma, PostgreSQL, AWS Amplify, AWS RDS, AWS Bedrock, pgvector, CI/CD",
         period: "December 2025 - Present",
@@ -22,7 +29,7 @@ const projects = [
     {
         name: "STREAM: Scalable Real-Time Event and Analytics Machine",
         tech: "Python, Apache Kafka, Kubernetes, Neo4j, Docker, Helm, Zookeeper",
-        period: "October 2025 - November 2025",
+        period: "August 2025 – November 2025",
         desc: "STREAM is a real-time distributed data streaming pipeline built with Python, Apache Kafka, Kubernetes, Neo4j, and Docker. The system ingests NYC Taxi trip data through a Kafka producer, streams it through a Kafka Connect integration into a Neo4j graph database, and enables graph analytics across 1,530 relationships and 42 location nodes. The pipeline is orchestrated on a Kubernetes cluster using Minikube, with Kafka, Zookeeper, and Neo4j deployed as containerized services using Helm charts and YAML configurations. The project implements PageRank and Breadth First Search graph algorithms using the Neo4j Graph Data Science library to analyze transportation network patterns and identify high-traffic locations.",
         skills: ["Python", "Apache Kafka", "Kubernetes", "Neo4j", "Docker"],
         university: "Arizona State University"
